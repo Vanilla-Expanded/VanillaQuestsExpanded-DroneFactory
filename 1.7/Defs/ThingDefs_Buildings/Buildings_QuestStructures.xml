@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+	<ThingDef ParentName="VQED_DronesBuildingBase">
+		<defName>VQE_SalvageableDroneWreck</defName>
+		<label>salvageable drone wreck</label>
+		<description>A massive, battered section of a military drone with extreme combat damage. Though exposed wiring is visible, the valuable drone core remains sealed inside, likely intact and salvageable. If you could extract the drone core, you could decrypt it to unlock a new drone schematic. The drone's incendiary ammunition stash is intact but unstable, and will likely detonate after you do some damage.</description>
+		<thingClass>VanillaQuestsExpandedDroneFactory.Building_SalvageableDroneWreck</thingClass>
+		<passability>PassThroughOnly</passability>
+		<drawerType>MapMeshAndRealTime</drawerType>
+		<fillPercent>0.4</fillPercent>
+		<size>(3,3)</size>
+		<rotatable>false</rotatable>
+		<tickerType>Normal</tickerType>
+		<pathCost>50</pathCost>
+		<statBases>
+			<MaxHitPoints>2000</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<Beauty>-20</Beauty>
+		</statBases>
+		<graphicData>
+			<texPath>Things/Structure/Exotic/SalvagableDroneWreck</texPath>
+			<graphicClass>Graphic_Random</graphicClass>
+			<drawSize>(3,3)</drawSize>
+		</graphicData>
+		<killedLeavings>
+			<ChunkSlagSteel>4</ChunkSlagSteel>
+			<VQE_DroneCore>1</VQE_DroneCore>
+		</killedLeavings>
+		<building>
+			<paintable>false</paintable>
+			<claimable>false</claimable>
+			<neverBuildable>true</neverBuildable>
+			<deconstructible>false</deconstructible>
+		</building>
+		<comps>
+			<li Class="CompProperties_Glower">
+				<glowRadius>4.9</glowRadius>
+				<glowColor>(239,133,50)</glowColor>
+			</li>
+			<li Class="CompProperties_Explosive">
+				<wickTicks>589</wickTicks>
+				<!-- Enough time to get out of the way, for novice players who aren't looking when the wick starts -->
+				<explosiveRadius>5</explosiveRadius>
+				<explodeOnKilled>true</explodeOnKilled>
+				<startWickHitPointsPercent>0.166666</startWickHitPointsPercent>
+				<!-- ~500 hitpoints -->
+				<explosiveDamageType>Flame</explosiveDamageType>
+				<postExplosionSpawnThingDef>Filth_Fuel</postExplosionSpawnThingDef>
+				<postExplosionSpawnChance>1</postExplosionSpawnChance>
+				<applyDamageToExplosionCellsNeighbors>false</applyDamageToExplosionCellsNeighbors>
+				<chanceToStartFire>1</chanceToStartFire>
+				<propagationSpeed>0.6</propagationSpeed>
+				<damageFalloff>false</damageFalloff>
+				<doVisualEffects>false</doVisualEffects>
+				<wickMessages>
+					<li>
+						<wickMessagekey>MessageAboutToExplode</wickMessagekey>
+						<messageType>ThreatBig</messageType>
+						<ticksLeft>589</ticksLeft>
+					</li>
+				</wickMessages>
+			</li>
+		</comps>
+	</ThingDef>
+	<ThingDef ParentName="VQED_DronesBuildingBase">
+		<defName>VQE_DroneStorageTerminal</defName>
+		<label>drone storage terminal</label>
+		<description>A drone storage computer terminal. It can be hacked to disable nearby dormant drones permanently.</description>
+		<graphicData>
+			<texPath>Things/Structure/Exotic/DroneStorageTerminal/DroneStorageTerminal</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+		</graphicData>
+		<thingClass>VanillaQuestsExpandedDroneFactory.Building_DroneStorageTerminal</thingClass>
+		<rotatable>true</rotatable>
+		<fillPercent>0.2</fillPercent>
+		<killedLeavings>
+			<ChunkSlagSteel>1</ChunkSlagSteel>
+		</killedLeavings>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<statBases>
+			<MaxHitPoints>200</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<Beauty>-1</Beauty>
+		</statBases>
+		<comps>
+			<li Class="CompProperties_Hackable">
+				<defence>200</defence>
+				<glowIfHacked>false</glowIfHacked>
+				<notHackedInspectString>Hack to disable nearby dormant drones permanently.</notHackedInspectString>
+			</li>
+			<li Class="CompProperties_Glower">
+				<glowRadius>2</glowRadius>
+				<glowColor>(239,133,50,0)</glowColor>
+			</li>
+		</comps>
+		<tickerType>Normal</tickerType>
+	</ThingDef>
+	<ThingDef ParentName="VQED_DronesBuildingBase">
+		<defName>VQE_LongRangeDroneTransmitter</defName>
+		<label>long range drone transmitter</label>
+		<description>A bulky, multi-band antenna array designed to broadcast a drone control signal over an exceptional range. The unit is currently operating, providing operational bandwidth to all nearby drones. It can be temporarily hacked to overload its internal safeguards, rendering it inert and allowing access to its valuable core.</description>
+		<drawerType>MapMeshAndRealTime</drawerType>
+		<graphicData>
+			<texPath>Things/Structure/Exotic/HighPowerDroneTransmitter/HighPowerDroneTransmitter_On</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(3,5)</drawSize>
+		</graphicData>
+		<thingClass>VanillaQuestsExpandedDroneFactory.Building_LongRangeDroneTransmitter</thingClass>
+		<fillPercent>0.5</fillPercent>
+		<killedLeavings>
+			<ChunkSlagSteel>4</ChunkSlagSteel>
+		</killedLeavings>
+		<size>(3,3)</size>
+		<statBases>
+			<MaxHitPoints>3000</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<Beauty>-1</Beauty>
+		</statBases>
+		<interactionCellOffset>(0,0,-2)</interactionCellOffset>
+		<hasInteractionCell>true</hasInteractionCell>
+		<comps>
+			<li Class="CompProperties_CausesGameCondition">
+				<compClass>VanillaQuestsExpandedDroneFactory.CompCauseGameCondition_LongRangeTransmitter</compClass>
+				<conditionDef>VQE_DroneStockpileTransmitter</conditionDef>
+				<worldRange>15</worldRange>
+				<preventConditionStacking>true</preventConditionStacking>
+			</li>
+			<li Class="CompProperties_Hackable">
+				<defence>5000</defence>
+				<glowIfHacked>false</glowIfHacked>
+				<lockoutDurationHoursRange>2~4</lockoutDurationHoursRange>
+				<notHackedInspectString>Hack to disable the drone transmitter.</notHackedInspectString>
+				<hackedInspectString>Disabled</hackedInspectString>
+				<hackedMessage>{HACKER_labelShort} has finished hacking the long range drone transmitter.</hackedMessage>
+				<unhackedGraphicData>
+					<texPath>Things/Structure/Exotic/HighPowerDroneTransmitter/HighPowerDroneTransmitter_On</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(3,5)</drawSize>
+				</unhackedGraphicData>
+				<hackedGraphicData>
+					<texPath>Things/Structure/Exotic/HighPowerDroneTransmitter/HighPowerDroneTransmitter_Off</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(3,5)</drawSize>
+				</hackedGraphicData>
+			</li>
+			<li Class="CompProperties_Glower">
+				<glowRadius>2.9</glowRadius>
+				<glowColor>(239,133,50)</glowColor>
+			</li>
+			<li Class="VEF.Buildings.CompProperties_BouncingArrow" />
+		</comps>
+		<tickerType>Normal</tickerType>
+	</ThingDef>
+	<ThingDef ParentName="VQED_DronesBuildingBase">
+		<defName>VQE_AutomatedDroneAssembler</defName>
+		<label>automated drone assembler</label>
+		<description>A massive, heavily armored production line dedicated to the relentless, automated assembly of drones. Complex mechanical arms work in a continuous cycle, feeding components, welding seams, and running diagnostic checks. It will continue to churn out hostile drone units until destroyed.</description>
+		<drawerType>MapMeshAndRealTime</drawerType>
+		<graphicData>
+			<texPath>Things/Structure/Exotic/AutomatedDroneAssembler/AutomatedDroneAssembler</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(4,7)</drawSize>
+		</graphicData>
+		<thingClass>VanillaQuestsExpandedDroneFactory.Building_AutomatedDroneAssembler</thingClass>
+		<rotatable>true</rotatable>
+		<fillPercent>0.5</fillPercent>
+		<hasInteractionCell>True</hasInteractionCell>
+		<interactionCellOffset>(0,0,-3)</interactionCellOffset>
+		<killedLeavings>
+			<ChunkSlagSteel>4</ChunkSlagSteel>
+			<ComponentIndustrial>3</ComponentIndustrial>
+		</killedLeavings>
+		<size>(3,6)</size>
+		<statBases>
+			<MaxHitPoints>1500</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<Beauty>-30</Beauty>
+		</statBases>
+		<comps>
+			<li Class="CompProperties_AmbientSound">
+				<sound>VQE_AutomatedMachiningSustainer</sound>
+			</li>
+		</comps>
+		<tickerType>Normal</tickerType>
+	</ThingDef>
+	<ThingDef ParentName="VQED_DronesBuildingBase">
+		<defName>VQE_TinkererHoldingPlatform</defName>
+		<label>tinkerer holding platform</label>
+		<description>A specialized docking and recharge platform used for high-value, non-combat drone like the Tinkerer. Its durable construction is designed to secure and protect the drone. The platform can be destroyed to recover its resources, or it can be hacked to override its security protocols and release the Tinkerer, which will be reprogrammed to immediately join your colony.</description>
+		<graphicData>
+			<texPath>Things/Structure/Exotic/TinkererHoldingPlatform/TinkererHoldingPlatform_On</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(3,3)</drawSize>
+		</graphicData>
+		<thingClass>VanillaQuestsExpandedDroneFactory.Building_TinkererHoldingPlatform</thingClass>
+		<fillPercent>0.5</fillPercent>
+		<killedLeavings>
+			<ChunkSlagSteel>4</ChunkSlagSteel>
+			<ComponentIndustrial>4</ComponentIndustrial>
+			<VQE_DroneCore>1</VQE_DroneCore>
+		</killedLeavings>
+		<size>(3,3)</size>
+		<statBases>
+			<MaxHitPoints>2000</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<Beauty>-1</Beauty>
+		</statBases>
+		<interactionCellOffset>(0,0,-1)</interactionCellOffset>
+		<hasInteractionCell>true</hasInteractionCell>
+		<comps>
+			<li Class="CompProperties_Hackable">
+				<defence>3000</defence>
+				<glowIfHacked>false</glowIfHacked>
+				<lockoutDurationHoursRange>1~2</lockoutDurationHoursRange>
+				<notHackedInspectString>Hack to release the tinkerer.</notHackedInspectString>
+				<hackedInspectString>Released</hackedInspectString>
+				<hackedMessage>{HACKER_labelShort} has finished hacking and released the tinkerer.</hackedMessage>
+				<unhackedGraphicData>
+					<texPath>Things/Structure/Exotic/TinkererHoldingPlatform/TinkererHoldingPlatform_On</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(3,3)</drawSize>
+				</unhackedGraphicData>
+				<hackedGraphicData>
+					<texPath>Things/Structure/Exotic/TinkererHoldingPlatform/TinkererHoldingPlatform_Off</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(3,3)</drawSize>
+				</hackedGraphicData>
+			</li>
+			<li Class="CompProperties_Glower">
+				<glowRadius>3.9</glowRadius>
+				<glowColor>(239,133,50)</glowColor>
+			</li>
+		</comps>
+		<tickerType>Normal</tickerType>
+	</ThingDef>
+</Defs>

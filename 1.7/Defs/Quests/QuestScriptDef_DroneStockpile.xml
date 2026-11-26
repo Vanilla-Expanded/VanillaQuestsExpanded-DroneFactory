@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <QuestScriptDef>
+        <defName>VQE_DroneStockpile</defName>
+        <autoAccept>true</autoAccept>
+        <root Class="VanillaQuestsExpandedDroneFactory.QuestNode_Root_DroneStockpile">
+            <sitePartDef>VQE_DroneStockpile</sitePartDef>
+            <distanceRange>5~10</distanceRange>
+			<keepSiteWhenQuestActive>True</keepSiteWhenQuestActive>
+        </root>
+        <questNameRules>
+            <rulesStrings>
+                <li>questName->Drone emergence</li>
+            </rulesStrings>
+        </questNameRules>
+        <questDescriptionRules>
+            <rulesStrings>
+                <li>questDescription->Your colony has intercepted erratic signals originating from a nearby long-range transmitter. The station appears crudely assembled, yet its broadcasts carry deep into the surrounding area stirring activity among vagrant drones long thought dormant beneath scrapyards and forgotten ruins.\n\nThe source of the transmissions has been traced to an abandoned robotics warehouse. Whoever established the transmission is relying on the facility's reactivated security drones to defend the transmitter in their absence. Ancient units now wander the warehouse halls following their patrol patterns, violently lashing out at any intrusion.\n\nYour settlement and the surrounding area will now experience waves of raids from the awakened machines. As long as the transmitter remains active, hostile drone assaults against your colony will continue.\n\nList of enemies:\n[ListOfEnemies]</li>            </rulesStrings>
+        </questDescriptionRules>
+        <modExtensions>
+            <li Class="VEF.Storyteller.QuestChainExtension">
+                <questChainDef>VQE_TheDroneFactory</questChainDef>
+                <conditionSucceedQuests>
+                    <li>VQE_DroneScrapyard</li>
+                </conditionSucceedQuests>
+                <ticksSinceSucceed>600000~1200000</ticksSinceSucceed>
+                <isRepeatable>false</isRepeatable>
+                <grantAgainOnFailure>true</grantAgainOnFailure>
+                <daysUntilGrantAgainOnFailure>3~3</daysUntilGrantAgainOnFailure>
+            </li>
+        </modExtensions>
+    </QuestScriptDef>
+
+    <SitePartDef>
+        <defName>VQE_DroneStockpile</defName>
+        <label>drone transmitter</label>
+        <description>Long range drone transmitter is active in this area.</description>
+        <workerClass>SitePartWorker_ConditionCauser</workerClass>
+        <conditionCauserDef>VQE_LongRangeDroneTransmitter</conditionCauserDef>
+        <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+        <expandingIconTexture>UI/WorldIcons/AncientDroneStockpile</expandingIconTexture>
+        <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    </SitePartDef>
+
+    <GameConditionDef>
+        <defName>VQE_DroneStockpileTransmitter</defName>
+        <label>drone transmitter active</label>
+        <description>Long range drone transmitter is active, which allows ancient drones to raid nearby locations.</description>
+        <startMessage>Long range drone transmitter allows ancient drones to form raiding groups across the world.</startMessage>
+        <endMessage>Long range drone transmitter is no longer active.</endMessage>
+        <jumpToSourceKey>VQE_JumpToDroneTransmitter</jumpToSourceKey>
+        <natural>false</natural>
+        <canBePermanent>true</canBePermanent>
+        <allowUnderground>False</allowUnderground>
+    </GameConditionDef>
+
+    <GenStepDef>
+        <defName>VQE_DroneStockpile</defName>
+        <linkWithSite>VQE_DroneStockpile</linkWithSite>
+        <order>450</order>
+        <genStep Class="VanillaQuestsExpandedDroneFactory.GenStep_DroneStockpile">
+            <structureSetDef>VQE_DroneStockpile</structureSetDef>
+        </genStep>
+    </GenStepDef>
+
+    <VEF.Storyteller.StructureSetDef>
+        <defName>VQE_DroneStockpile</defName>
+        <structureLayouts>
+            <li>
+                <pattern>VQE_DroneStockpile_Left_.*</pattern>
+                <offset>(-1, 0, 0)</offset>
+            </li>
+            <li>
+                <pattern>VQE_DroneStockpile_Middle_.*</pattern>
+                <offset>(0, 0, 0)</offset>
+            </li>
+            <li>
+                <pattern>VQE_DroneStockpile_Right_.*</pattern>
+                <offset>(1, 0, 0)</offset>
+            </li>
+        </structureLayouts>
+    </VEF.Storyteller.StructureSetDef>
+</Defs>
