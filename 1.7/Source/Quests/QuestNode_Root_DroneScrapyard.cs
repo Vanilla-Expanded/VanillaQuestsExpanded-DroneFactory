@@ -18,11 +18,11 @@ namespace VanillaQuestsExpandedDroneFactory
             {
                 var askerFaction = Find.FactionManager.AllFactions.Where(x => x != Faction.OfPlayer && x.def.humanlikeFaction && x.Hidden is false && x.IsPirateOrEnemy() is false && x.leader != null).RandomElement();
                 if (askerFaction is null) return;
-                var timeoutTicks = 15 * GenDate.TicksPerDay;
-                var site = GenerateSite(points, tile, Faction.OfAncientsHostile, slate, out var siteMapGeneratedSignal, out var siteMapRemovedSignal, failWhenMapRemoved: false, timeoutTicks);
+				var timeoutTicks = 15 * GenDate.TicksPerDay;
+				var site = GenerateSite(points, tile, Faction.OfAncientsHostile, slate, out var siteMapGeneratedSignal, out var siteMapRemovedSignal, failWhenMapRemoved: false, timeoutTicks);
                 if (site != null)
                 {
-                    QuestGen.quest.Delay(timeoutTicks, () => QuestGen_End.End(QuestGen.quest, QuestEndOutcome.Fail));
+					QuestGen.quest.End(QuestEndOutcome.Fail, inSignal: QuestGenUtility.HardcodedSignalWithQuestID("site.Destroyed"), sendStandardLetter: true);
                     var defendingDrones = new List<PawnKindDef>();
                     GenerateDefendingDrones(points, defendingDrones);
 

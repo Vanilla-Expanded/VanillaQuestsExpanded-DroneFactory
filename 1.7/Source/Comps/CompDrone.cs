@@ -31,7 +31,7 @@ namespace VanillaQuestsExpandedDroneFactory
         }
 
         public override void CompTick()
-        {
+		{
             base.CompTick();
             var pawn = (Pawn)parent;
             if (shouldKill)
@@ -40,11 +40,30 @@ namespace VanillaQuestsExpandedDroneFactory
                 shouldKill = false;
                 return;
             }
-            if (pawn.IsHashIntervalTick(60) && Props.requiresTransmitter && pawn.CurJobDef == InternalDefOf.VQE_StandOutOfTransmitterRange && Utils.IsWithinTransmitter(pawn.Position, pawn.Map))
+			if (pawn.IsHashIntervalTick(60) && Props.requiresTransmitter && pawn.CurJobDef == InternalDefOf.VQE_StandOutOfTransmitterRange && Utils.IsWithinTransmitter(pawn.Position, pawn.Map))
             {
                 pawn.jobs.EndCurrentJob(JobCondition.InterruptForced);
             }
-        }
+			else if (pawn.IsHashIntervalTick(30) && Props.requiresTransmitter)
+			{
+				StopChaseOutOfCoverage(pawn);
+			}
+		}
+
+		private void StopChaseOutOfCoverage(Pawn pawn)
+		{
+			var job = pawn.CurJob;
+			if (job is null || job.def != JobDefOf.AttackMelee && job.def != JobDefOf.AttackStatic || job.targetA.Thing is not { Spawned: true } target)
+			{
+				return;
+			}
+			var forbidden = false;
+			Utils.ApplyDroneNetworkRestriction(ref forbidden, pawn, target.Position, forbidMode: true);
+			if (forbidden)
+			{
+				pawn.jobs.EndCurrentJob(JobCondition.InterruptForced);
+			}
+		}
 
         public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
         {
