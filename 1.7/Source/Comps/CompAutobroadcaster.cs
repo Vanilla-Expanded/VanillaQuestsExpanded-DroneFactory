@@ -80,7 +80,7 @@ namespace VanillaQuestsExpandedDroneFactory
         public override void CompTick()
         {
             base.CompTick();
-            if (sustainer != null)
+            if (sustainer?.Ended is false)
             {
                 sustainer.Maintain();
             }

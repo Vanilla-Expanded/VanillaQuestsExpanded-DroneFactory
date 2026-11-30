@@ -7,6 +7,11 @@ namespace VanillaQuestsExpandedDroneFactory
 {
     public class WorkGiver_ReactivateDrone : WorkGiver_Drone
     {
+        public override bool ShouldSkip(Pawn pawn, bool forced = false)
+        {
+            return !pawn.Map.designationManager.AnySpawnedDesignationOfDef(InternalDefOf.VQE_ReactivateDrone_Designation);
+        }
+
         public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForGroup(ThingRequestGroup.BuildingArtificial);
 
         public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)

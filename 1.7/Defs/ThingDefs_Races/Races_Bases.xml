@@ -26,6 +26,7 @@
 		<receivesSignals>true</receivesSignals>
 		<tradeability>None</tradeability>
 		<race>
+			<thinkTreeConstant>VQE_DroneConstant</thinkTreeConstant>
 			<alwaysAwake>true</alwaysAwake>
 			<fleshType>VQE_Drone</fleshType>
 			<needsRest>false</needsRest>

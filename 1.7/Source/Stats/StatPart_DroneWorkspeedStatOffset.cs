@@ -25,17 +25,26 @@ namespace VanillaQuestsExpandedDroneFactory
 
         private bool TryGetOffset(StatRequest req, out float offset)
         {
-            if (ModsConfig.BiotechActive && ModsConfig.IdeologyActive && req.HasThing && req.Thing.Faction == Faction.OfPlayerSilentFail&&Current.Game.World.factionManager.OfPlayer.ideos.GetPrecept(InternalDefOf.MechanoidLabor_Enhanced) != null)
+            if (req.HasThing && req.Thing is Pawn pawn && StaticCollections.pawnCapacityLabels.ContainsKey(pawn.def) && pawn.Faction == Faction.OfPlayerSilentFail && ModsConfig.BiotechActive && ModsConfig.IdeologyActive && HasMechanoidLaborPrecept())
             {
-                Pawn pawn = req.Thing as Pawn;
-                if (pawn != null && StaticCollections.pawnCapacityLabels.ContainsKey(pawn.def))
-                {
-                    offset = 0.2f;
-                    return true;
-                }
+                offset = 0.2f;
+                return true;
             }
             offset = 0f;
             return false;
+        }
+
+        private static bool hasMechanoidLaborPrecept;
+        private static int lastPreceptCheckTick = -1;
+
+        private bool HasMechanoidLaborPrecept()
+        {
+            if (Find.TickManager.TicksGame != lastPreceptCheckTick)
+            {
+                lastPreceptCheckTick = Find.TickManager.TicksGame;
+                hasMechanoidLaborPrecept = Current.Game.World.factionManager.OfPlayer.ideos.GetPrecept(InternalDefOf.MechanoidLabor_Enhanced) is not null;
+            }
+            return hasMechanoidLaborPrecept;
         }
     }
 }

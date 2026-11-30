@@ -1,4 +1,5 @@
 using Verse;
+using RimWorld;
 using Verse.AI;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,6 +20,7 @@ namespace VanillaQuestsExpandedDroneFactory
             }
             if (t is Pawn drone && drone.IsDrone())
             {
+                if (drone.IsAttacking()) return null;
                 if (drone.health.hediffSet.GetMissingPartsCommonAncestors().Any() || drone.health.hediffSet.hediffs.Any(h => h is Hediff_Injury))
                 {
                     var comp = drone.GetComp<CompDrone>();
